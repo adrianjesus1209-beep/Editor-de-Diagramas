@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <title>Editor de Diagramas Open Source (PC & Móvil)</title>
+  <meta name="description" content="Editor multiplataforma para Diagramas de Flujo, Gantt, UML, ER, Organigramas, Sinópticos, Barras, Líneas, Circulares, Árbol, Conceptuales y Venn.">
+  
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets with Anti-Cache Versioning -->
+  <link rel="stylesheet" href="css/main.css?v=999">
+  <link rel="stylesheet" href="css/editor.css?v=999">
+  <link rel="stylesheet" href="css/components.css?v=999">
+</head>
+<body>
+
+  <div id="app">
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar">
+      <a class="brand-title" id="btn-brand-home">
+        <img src="logo.webp" alt="Logo Diagramas" class="brand-logo">
+        <span class="title-text">Editor de Diagramas</span>
+        <span class="brand-badge">Open Source</span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="btn-theme-toggle">Modo: Oscuro</button>
+        <button class="btn btn-secondary" id="btn-import-json">Importar JSON</button>
+        <button class="btn btn-primary" id="btn-new-diagram">Nuevo Diagrama</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- VIEW 1: DASHBOARD (HOME) -->
+      <section class="dashboard-view" id="view-dashboard">
+        <div class="dashboard-header">
+          <h1 class="dashboard-title">Mis Diagramas</h1>
+
+          <div class="dashboard-search-bar">
+            <div class="search-input-wrapper">
+              <span class="search-prefix">Buscar:</span>
+              <input type="text" id="search-input" placeholder="Buscar por nombre o tipo de diagrama...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Chips Section with flex-wrap layout -->
+        <div class="filter-section">
+          <div class="filter-bar" id="filter-chips">
+            <button class="filter-chip active" data-type="all">Todos los Diagramas</button>
+            <button class="filter-chip" data-type="flowchart">Diagrama de Flujo</button>
+            <button class="filter-chip" data-type="gantt">Diagrama de Gantt</button>
+            <button class="filter-chip" data-type="synoptic">Diagrama Sinóptico</button>
+            <button class="filter-chip" data-type="pie">Diagrama Circular</button>
+            <button class="filter-chip" data-type="bar">Diagrama de Barras</button>
+            <button class="filter-chip" data-type="line">Gráfico Lineal</button>
+            <button class="filter-chip" data-type="concept">Diagrama Conceptual</button>
+            <button class="filter-chip" data-type="tree">Diagrama de Árbol</button>
+            <button class="filter-chip" data-type="org">Organigrama</button>
+            <button class="filter-chip" data-type="venn">Diagrama de Venn</button>
+            <button class="filter-chip" data-type="uml">Diagrama UML</button>
+            <button class="filter-chip" data-type="er">Diagrama Entidad-Relación</button>
+          </div>
+        </div>
+
+        <!-- Diagram Cards Grid -->
+        <div class="diagrams-grid" id="diagrams-grid">
+          <!-- Dynamic JS Injection -->
+        </div>
+      </section>
+
+      <!-- VIEW 2: VISUAL EDITOR -->
+      <section class="editor-layout" id="view-editor" style="display: none;">
+        <!-- Left Toolbar -->
+        <aside class="editor-sidebar" id="editor-sidebar">
+          <div class="sidebar-header">
+            <span>Elementos de Sección</span>
+            <button class="btn btn-outline" id="btn-toggle-sidebar" style="padding:0.2rem 0.5rem; font-size:0.75rem;">Cerrar</button>
+          </div>
+          <div class="sidebar-content" id="sidebar-tools">
+            <!-- Dynamic Tool Injection according to diagram type -->
+          </div>
+        </aside>
+
+        <!-- Center Interactive Canvas -->
+        <div class="canvas-container" id="canvas-container">
+          <svg class="canvas-svg" id="main-svg"></svg>
+
+          <!-- Floating Zoom & Mode Controls -->
+          <div class="floating-controls">
+            <button class="btn btn-outline" id="btn-connect-mode">Conectar: OFF</button>
+            <button class="btn btn-outline" id="btn-zoom-out">Alejar</button>
+            <span class="zoom-indicator" id="zoom-text">100%</span>
+            <button class="btn btn-outline" id="btn-zoom-in">Acercar</button>
+            <button class="btn btn-outline" id="btn-zoom-reset">Centrar</button>
+          </div>
+        </div>
+
+        <!-- Right Property Inspector -->
+        <aside class="editor-inspector" id="editor-inspector">
+          <div class="sidebar-header">
+            <span id="inspector-title">Edición de Elemento</span>
+          </div>
+          <div class="inspector-body" id="inspector-body">
+            <!-- Dynamic Inspector Input Controls -->
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: NUEVO DIAGRAMA -->
+  <div class="modal-overlay" id="modal-new-diagram">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 class="modal-title">Crear Nuevo Diagrama</h2>
+        <button class="modal-close-btn" id="modal-close">Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <div class="property-field">
+          <label class="property-label">Nombre del Diagrama</label>
+          <input type="text" class="property-input" id="new-diagram-name" placeholder="Ej: Mi Diagrama de Flujo">
+        </div>
+
+        <label class="property-label">Selecciona la Sección / Tipo de Diagrama:</label>
+        <div class="templates-grid" id="templates-grid">
+          <!-- Dynamic JS Injection of 12 Template Cards -->
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1rem;">
+          <button class="btn btn-secondary" id="btn-cancel-modal">Cancelar</button>
+          <button class="btn btn-primary" id="btn-confirm-create">Crear Diagrama</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Hidden File Input for JSON Import -->
+  <input type="file" id="file-input-json" accept=".json" style="display: none;">
+
+  <!-- Application Logic Modules -->
+  <script type="module" src="js/app.js?v=999"></script>
+
+</body>
+</html>

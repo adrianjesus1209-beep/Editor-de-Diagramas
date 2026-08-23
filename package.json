@@ -1,0 +1,32 @@
+{
+  "name": "editor-de-diagramas",
+  "version": "1.0.0",
+  "description": "Editor de Diagramas Open Source para PC y Móvil (PWA y APK)",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open": "npx cap open android"
+  },
+  "keywords": [
+    "diagrams",
+    "editor",
+    "flowchart",
+    "gantt",
+    "uml",
+    "er",
+    "open-source",
+    "pwa",
+    "android",
+    "apk"
+  ],
+  "author": "Adrian",
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "serve": "^14.2.1"
+  }
+}

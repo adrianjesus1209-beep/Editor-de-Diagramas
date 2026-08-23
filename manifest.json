@@ -1,0 +1,18 @@
+{
+  "short_name": "Diagramas",
+  "name": "Editor de Diagramas Open Source",
+  "icons": [
+    {
+      "src": "logo.webp",
+      "type": "image/webp",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#0f172a",
+  "theme_color": "#6366f1",
+  "display": "standalone",
+  "orientation": "any",
+  "description": "Editor multiplataforma para Diagramas de Flujo, Gantt, UML, ER, Organigramas, Sinópticos, Barras, Líneas, Circulares, Árbol, Conceptuales y Venn."
+}
